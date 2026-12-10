@@ -58,8 +58,6 @@ def _agent_fortios_arguments(params: Params, host_config: HostConfig) -> Iterato
         command_arguments += ["--no-cert-check"]
     if params.debug:
         command_arguments += ["--debug"]
-    # The rule offers both firmware options, but upstream never passed them on,
-    # so the agent always used its defaults (branch change = CRIT).
     if params.branch_change_critical is False:
         command_arguments += ["--no-branch-change-critical"]
     if params.ok_if_unmatured_branch:
